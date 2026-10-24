@@ -1,5 +1,6 @@
 package kigali.construction.rw.repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -12,4 +13,6 @@ import kigali.construction.rw.domain.Worker;
 public interface WorkerRepository extends JpaRepository<Worker,UUID> {
 
     Optional<Worker> findByIdNumber(String idNumber);
+
+    List<Worker> findByLastNameIgnoreCaseOrderByFirstNameAsc(String lastName);
 }

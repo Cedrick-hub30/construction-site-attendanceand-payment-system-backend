@@ -72,4 +72,8 @@ public class WorkerService {
         workRepo.deleteById(id);
         return "Worker deleted successfully";
     }
+
+    public List<Worker> getWorkersByLastName(String lastName){
+        return workRepo.findByLastNameIgnoreCaseOrderByFirstNameAsc(lastName);
+    }
 }

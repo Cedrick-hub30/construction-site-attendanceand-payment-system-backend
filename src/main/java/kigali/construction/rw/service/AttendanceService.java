@@ -1,5 +1,6 @@
 package kigali.construction.rw.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -92,5 +93,13 @@ public class AttendanceService {
 
         attRepo.deleteById(id);
         return "Attendance deleted successfully";
+    }
+
+    public List<Attendance> getAttendancesByStatus(AttendanceStatus status){
+        return attRepo.findByStatusOrderByAttendanceDateAsc(status);
+    }
+
+    public List<Attendance> getAttendancesBetween(LocalDate start, LocalDate end){
+        return attRepo.findByAttendanceDateBetweenOrderByAttendanceDateAsc(start, end);
     }
 }

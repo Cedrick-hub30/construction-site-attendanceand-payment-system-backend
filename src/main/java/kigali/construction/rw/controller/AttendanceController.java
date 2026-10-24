@@ -1,5 +1,6 @@
 package kigali.construction.rw.controller;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import kigali.construction.rw.domain.Attendance;
+import kigali.construction.rw.domain.AttendanceStatus;
 import kigali.construction.rw.service.AttendanceService;
 
 @RestController
@@ -79,5 +81,19 @@ public class AttendanceController {
         }else{
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
         }
+    }
+
+    @GetMapping(value = "/by-status")
+    public ResponseEntity<?> getAttendancesByStatus(@RequestParam AttendanceStatus status){
+        List<Attendance> attendances = attServe.getAttendancesByStatus(status);
+        return new ResponseEntity<>(attendances, HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/between")
+    public ResponseEntity<?> getAttendancesBetween(@RequestParam String start, @RequestParam String end){
+        LocalDate startDate = LocalDate.parse(start);
+        LocalDate endDate = LocalDate.parse(end);
+        List<Attendance> attendances = attServe.getAttendancesBetween(startDate, endDate);
+        return new ResponseEntity<>(attendances, HttpStatus.OK);
     }
 }
