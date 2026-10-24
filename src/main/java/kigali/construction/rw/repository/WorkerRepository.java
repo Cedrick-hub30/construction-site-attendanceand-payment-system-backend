@@ -1,0 +1,15 @@
+package kigali.construction.rw.repository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import kigali.construction.rw.domain.Worker;
+
+@Repository
+public interface WorkerRepository extends JpaRepository<Worker,UUID> {
+
+    Optional<Worker> findByIdNumber(String idNumber);
+}
