@@ -72,4 +72,8 @@ public class ProjectService {
         projRepo.deleteById(id);
         return "Project deleted successfully";
     }
+
+    public List<Project> getFreeProjects(){
+        return projRepo.findFreeProjects();
+    }
 }

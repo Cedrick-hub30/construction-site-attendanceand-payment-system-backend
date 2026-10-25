@@ -86,4 +86,15 @@ public class WorkerController {
         List<Worker> workers = workServe.getWorkersByLastName(lastName);
         return new ResponseEntity<>(workers, HttpStatus.OK);
     }
+
+    @GetMapping(value = "/of-foreman/{foremanId}")
+    public ResponseEntity<?> getWorkersOfForeman(@PathVariable UUID foremanId){
+        Optional<List<Worker>> workers = workServe.getWorkersOfForeman(foremanId);
+
+        if(workers.isPresent()){
+            return new ResponseEntity<>(workers.get(), HttpStatus.OK);
+        }else{
+            return new ResponseEntity<>("The foreman with that id does not exist", HttpStatus.NOT_FOUND);
+        }
+    }
 }

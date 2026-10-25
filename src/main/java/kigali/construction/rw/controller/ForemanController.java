@@ -93,4 +93,10 @@ public class ForemanController {
             return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         }
     }
+
+    @GetMapping(value = "/by-trade")
+    public ResponseEntity<?> getForemenByTrade(@RequestParam String name){
+        List<Foreman> foremen = foreServe.getForemenByTrade(name);
+        return new ResponseEntity<>(foremen, HttpStatus.OK);
+    }
 }

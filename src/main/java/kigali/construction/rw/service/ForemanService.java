@@ -109,4 +109,8 @@ public class ForemanService {
         foreRepo.save(foreman.get());
         return "Trade added to the foreman";
     }
+
+    public List<Foreman> getForemenByTrade(String name){
+        return foreRepo.findForemenByTrade(name);
+    }
 }

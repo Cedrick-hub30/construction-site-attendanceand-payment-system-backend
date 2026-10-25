@@ -69,4 +69,8 @@ public class TradeService {
         tradeRepo.deleteById(id);
         return "Trade deleted successfully";
     }
+
+    public List<Trade> getUnusedTrades(){
+        return tradeRepo.findUnusedTrades();
+    }
 }

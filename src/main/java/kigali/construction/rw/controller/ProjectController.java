@@ -79,4 +79,10 @@ public class ProjectController {
             return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         }
     }
+
+    @GetMapping(value = "/free")
+    public ResponseEntity<?> getFreeProjects(){
+        List<Project> projects = projServe.getFreeProjects();
+        return new ResponseEntity<>(projects, HttpStatus.OK);
+    }
 }

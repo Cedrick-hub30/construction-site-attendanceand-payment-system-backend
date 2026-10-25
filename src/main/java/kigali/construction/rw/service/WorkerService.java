@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import kigali.construction.rw.domain.Worker;
 import kigali.construction.rw.repository.AttendanceRepository;
+import kigali.construction.rw.repository.ForemanRepository;
 import kigali.construction.rw.repository.WorkerRepository;
 
 @Service
@@ -19,6 +20,9 @@ public class WorkerService {
 
     @Autowired
     private AttendanceRepository attRepo;
+
+    @Autowired
+    private ForemanRepository foreRepo;
 
     public String saveWorker(Worker worker){
         if(workRepo.findByIdNumber(worker.getIdNumber()).isPresent()){
@@ -75,5 +79,13 @@ public class WorkerService {
 
     public List<Worker> getWorkersByLastName(String lastName){
         return workRepo.findByLastNameIgnoreCaseOrderByFirstNameAsc(lastName);
+    }
+
+    public Optional<List<Worker>> getWorkersOfForeman(UUID foremanId){
+        if(!foreRepo.existsById(foremanId)){
+            return Optional.empty();
+        }
+
+        return Optional.of(workRepo.findWorkersOfForeman(foremanId));
     }
 }

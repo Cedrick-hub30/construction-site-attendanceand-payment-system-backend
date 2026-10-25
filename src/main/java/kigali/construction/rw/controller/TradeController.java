@@ -79,4 +79,10 @@ public class TradeController {
             return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         }
     }
+
+    @GetMapping(value = "/unused")
+    public ResponseEntity<?> getUnusedTrades(){
+        List<Trade> trades = tradeServe.getUnusedTrades();
+        return new ResponseEntity<>(trades, HttpStatus.OK);
+    }
 }
