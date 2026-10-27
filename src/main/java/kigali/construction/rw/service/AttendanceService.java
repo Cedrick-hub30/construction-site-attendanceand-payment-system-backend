@@ -33,6 +33,10 @@ public class AttendanceService {
             return "Attendance date is required";
         }
 
+        if(attendance.getAttendanceDate().isBefore(LocalDate.now())){
+            return "Attendance date cannot be in the past";
+        }
+
         Optional<Worker> worker = workRepo.findById(workerId);
 
         if(worker.isEmpty()){
@@ -45,10 +49,11 @@ public class AttendanceService {
             return "The foreman with that id does not exist";
         }
 
-        if(attendance.getStatus() == null){
-            attendance.setStatus(AttendanceStatus.CLOCKED_IN);
+        if(attRepo.existsByForeman_IdAndAttendanceDateAndStatusNot(foremanId, attendance.getAttendanceDate(), AttendanceStatus.ABSENT)){
+            return "Foreman already has an attendance on that date";
         }
 
+        attendance.setStatus(AttendanceStatus.CLOCKED_IN);
         attendance.setWorker(worker.get());
         attendance.setForeman(foreman.get());
         attRepo.save(attendance);
@@ -78,10 +83,6 @@ public class AttendanceService {
         attendanceToUpdate.setAttendanceDate(attendance.getAttendanceDate());
         attendanceToUpdate.setTask(attendance.getTask());
 
-        if(attendance.getStatus() != null){
-            attendanceToUpdate.setStatus(attendance.getStatus());
-        }
-
         attRepo.save(attendanceToUpdate);
         return "Attendance updated successfully";
     }
@@ -101,5 +102,36 @@ public class AttendanceService {
 
     public List<Attendance> getAttendancesBetween(LocalDate start, LocalDate end){
         return attRepo.findByAttendanceDateBetweenOrderByAttendanceDateAsc(start, end);
+    }
+
+    public String changeStatus(UUID id, AttendanceStatus newStatus){
+        Optional<Attendance> existingAttendance = attRepo.findById(id);
+
+        if(existingAttendance.isEmpty()){
+            return "The attendance with that id does not exist";
+        }
+
+        Attendance attendance = existingAttendance.get();
+        AttendanceStatus currentStatus = attendance.getStatus();
+
+        boolean allowed = false;
+
+        if(currentStatus == AttendanceStatus.CLOCKED_IN){
+            if(newStatus == AttendanceStatus.ON_SITE || newStatus == AttendanceStatus.ABSENT){
+                allowed = true;
+            }
+        }else if(currentStatus == AttendanceStatus.ON_SITE){
+            if(newStatus == AttendanceStatus.CLOCKED_OUT || newStatus == AttendanceStatus.ABSENT){
+                allowed = true;
+            }
+        }
+
+        if(!allowed){
+            return "Cannot change status from " + currentStatus + " to " + newStatus;
+        }
+
+        attendance.setStatus(newStatus);
+        attRepo.save(attendance);
+        return "Attendance status updated successfully";
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -35,8 +36,10 @@ public class AttendanceController {
 
         if(returnedMessage.equals("Attendance saved successfully")){
             return new ResponseEntity<>(returnedMessage, HttpStatus.CREATED);
-        }else if(returnedMessage.equals("Attendance date is required")){
+        }else if(returnedMessage.equals("Attendance date is required") || returnedMessage.equals("Attendance date cannot be in the past")){
             return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
+        }else if(returnedMessage.equals("Foreman already has an attendance on that date")){
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         }else{
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
         }
@@ -95,5 +98,18 @@ public class AttendanceController {
         LocalDate endDate = LocalDate.parse(end);
         List<Attendance> attendances = attServe.getAttendancesBetween(startDate, endDate);
         return new ResponseEntity<>(attendances, HttpStatus.OK);
+    }
+
+    @PatchMapping(value = "/{id}/status")
+    public ResponseEntity<?> changeStatus(@PathVariable UUID id, @RequestParam AttendanceStatus status){
+        String returnedMessage = attServe.changeStatus(id, status);
+
+        if(returnedMessage.equals("Attendance status updated successfully")){
+            return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+        }else if(returnedMessage.equals("The attendance with that id does not exist")){
+            return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        }else{
+            return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
+        }
     }
 }

@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -98,5 +99,18 @@ public class ForemanController {
     public ResponseEntity<?> getForemenByTrade(@RequestParam String name){
         List<Foreman> foremen = foreServe.getForemenByTrade(name);
         return new ResponseEntity<>(foremen, HttpStatus.OK);
+    }
+
+    @PatchMapping(value = "/{foremanId}/project")
+    public ResponseEntity<?> changeProject(@PathVariable UUID foremanId, @RequestParam int projectNumber){
+        String returnedMessage = foreServe.changeProject(foremanId, projectNumber);
+
+        if(returnedMessage.equals("Project changed successfully")){
+            return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+        }else if(returnedMessage.equals("The foreman with that id does not exist") || returnedMessage.equals("The project with that projectNumber does not exist")){
+            return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        }else{
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
+        }
     }
 }

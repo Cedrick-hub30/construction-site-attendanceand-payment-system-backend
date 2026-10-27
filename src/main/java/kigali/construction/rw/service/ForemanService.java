@@ -113,4 +113,27 @@ public class ForemanService {
     public List<Foreman> getForemenByTrade(String name){
         return foreRepo.findForemenByTrade(name);
     }
+
+    @Transactional
+    public String changeProject(UUID foremanId, int projectNumber){
+        Optional<Foreman> foreman = foreRepo.findById(foremanId);
+
+        if(foreman.isEmpty()){
+            return "The foreman with that id does not exist";
+        }
+
+        Optional<Project> project = projRepo.findByProjectNumber(projectNumber);
+
+        if(project.isEmpty()){
+            return "The project with that projectNumber does not exist";
+        }
+
+        if(foreRepo.existsByProject(project.get())){
+            return "That project is taken by another foreman";
+        }
+
+        foreman.get().setProject(project.get());
+        foreRepo.save(foreman.get());
+        return "Project changed successfully";
+    }
 }

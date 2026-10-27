@@ -20,4 +20,6 @@ public interface AttendanceRepository extends JpaRepository<Attendance,UUID> {
     List<Attendance> findByStatusOrderByAttendanceDateAsc(AttendanceStatus status);
 
     List<Attendance> findByAttendanceDateBetweenOrderByAttendanceDateAsc(LocalDate start, LocalDate end);
+
+    boolean existsByForeman_IdAndAttendanceDateAndStatusNot(UUID foremanId, LocalDate attendanceDate, AttendanceStatus status);
 }
