@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import kigali.construction.rw.domain.Attendance;
 import kigali.construction.rw.domain.AttendanceStatus;
@@ -143,5 +144,15 @@ public class AttendanceService {
         attendance.setStatus(newStatus);
         attRepo.save(attendance);
         return "Attendance status updated successfully";
+    }
+
+    public List<Object[]> getAttendanceStatsByStatus(){
+        return attRepo.countAttendancesByStatus();
+    }
+
+    @Transactional
+    public String cancelForemanDay(UUID foremanId, LocalDate date){
+        int cancelledCount = attRepo.cancelForemanDay(foremanId, date, AttendanceStatus.ABSENT, AttendanceStatus.CLOCKED_OUT);
+        return cancelledCount + " attendances cancelled";
     }
 }

@@ -114,4 +114,17 @@ public class AttendanceController {
             return new ResponseEntity<>(returnedMessage, HttpStatus.BAD_REQUEST);
         }
     }
+
+    @GetMapping(value = "/stats/by-status")
+    public ResponseEntity<?> getAttendanceStatsByStatus(){
+        List<Object[]> stats = attServe.getAttendanceStatsByStatus();
+        return new ResponseEntity<>(stats, HttpStatus.OK);
+    }
+
+    @PatchMapping(value = "/cancel-day")
+    public ResponseEntity<?> cancelForemanDay(@RequestParam UUID foremanId, @RequestParam String date){
+        LocalDate day = LocalDate.parse(date);
+        String returnedMessage = attServe.cancelForemanDay(foremanId, day);
+        return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
 }
