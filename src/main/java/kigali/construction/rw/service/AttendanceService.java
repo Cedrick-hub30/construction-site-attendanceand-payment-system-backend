@@ -14,6 +14,7 @@ import kigali.construction.rw.domain.Foreman;
 import kigali.construction.rw.domain.Worker;
 import kigali.construction.rw.repository.AttendanceRepository;
 import kigali.construction.rw.repository.ForemanRepository;
+import kigali.construction.rw.repository.WagePaymentRepository;
 import kigali.construction.rw.repository.WorkerRepository;
 
 @Service
@@ -27,6 +28,9 @@ public class AttendanceService {
 
     @Autowired
     private ForemanRepository foreRepo;
+
+    @Autowired
+    private WagePaymentRepository payRepo;
 
     public String saveAttendance(Attendance attendance, UUID workerId, UUID foremanId){
         if(attendance.getAttendanceDate() == null){
@@ -88,8 +92,14 @@ public class AttendanceService {
     }
 
     public String deleteAttendance(UUID id){
-        if(!attRepo.existsById(id)){
+        Optional<Attendance> existingAttendance = attRepo.findById(id);
+
+        if(existingAttendance.isEmpty()){
             return "The attendance with that id does not exist";
+        }
+
+        if(payRepo.existsByAttendance(existingAttendance.get())){
+            return "That attendance has wage payments, delete them first";
         }
 
         attRepo.deleteById(id);

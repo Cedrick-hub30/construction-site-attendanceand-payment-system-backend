@@ -81,8 +81,10 @@ public class AttendanceController {
 
         if(returnedMessage.equals("Attendance deleted successfully")){
             return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
-        }else{
+        }else if(returnedMessage.equals("The attendance with that id does not exist")){
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
+        }else{
+            return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         }
     }
 
