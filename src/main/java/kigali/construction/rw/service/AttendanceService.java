@@ -6,6 +6,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -154,5 +156,9 @@ public class AttendanceService {
     public String cancelForemanDay(UUID foremanId, LocalDate date){
         int cancelledCount = attRepo.cancelForemanDay(foremanId, date, AttendanceStatus.ABSENT, AttendanceStatus.CLOCKED_OUT);
         return cancelledCount + " attendances cancelled";
+    }
+
+    public Page<Attendance> getAttendancesPage(Pageable pageable){
+        return attRepo.findAll(pageable);
     }
 }

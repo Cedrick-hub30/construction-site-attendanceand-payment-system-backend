@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -35,4 +37,10 @@ public interface AttendanceRepository extends JpaRepository<Attendance,UUID> {
                          @Param("date") LocalDate date,
                          @Param("absent") AttendanceStatus absent,
                          @Param("clockedOut") AttendanceStatus clockedOut);
+
+    long countByAttendanceDate(LocalDate attendanceDate);
+
+    long countByStatus(AttendanceStatus status);
+
+    Page<Attendance> findAll(Pageable pageable);
 }

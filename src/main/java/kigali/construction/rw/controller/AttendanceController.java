@@ -6,6 +6,10 @@ import java.util.Optional;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -126,5 +130,14 @@ public class AttendanceController {
         LocalDate day = LocalDate.parse(date);
         String returnedMessage = attServe.cancelForemanDay(foremanId, day);
         return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/page")
+    public ResponseEntity<?> getAttendancesPage(@RequestParam int page, @RequestParam int size, @RequestParam String sort){
+        String[] sortParts = sort.split(",");
+        Sort.Direction direction = Sort.Direction.fromString(sortParts[1]);
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortParts[0]));
+        Page<Attendance> attendances = attServe.getAttendancesPage(pageable);
+        return new ResponseEntity<>(attendances, HttpStatus.OK);
     }
 }
