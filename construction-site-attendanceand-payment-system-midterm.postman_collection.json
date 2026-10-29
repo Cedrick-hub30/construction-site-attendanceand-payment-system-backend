@@ -1,0 +1,2136 @@
+{
+  "info": {
+    "_postman_id": "cfb4bd8f-78bd-4664-ae0a-1b58d3e1280f",
+    "name": "Construction Site Attendance and Payment System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55368463",
+    "_collection_link": "https://go.postman.co/collection/55368463-cfb4bd8f-78bd-4664-ae0a-1b58d3e1280f?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "0 - Seed data",
+      "item": [
+        {
+          "name": "the 10 attendances",
+          "item": [
+            {
+              "name": "1. Eric + Jean, 5 Oct, CLOCKED_OUT",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-10-05\", \"status\": \"CLOCKED_OUT\", \"task\": \"Laying foundation bricks\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=43b1cfaf-ae45-410b-b3fa-9c54a4f8e260&foremanId=8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "43b1cfaf-ae45-410b-b3fa-9c54a4f8e260"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8718f60b-8816-4819-b64e-6017dd0d1ba2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2. Eric + Jean, 12 Oct, CLOCKED_OUT",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-10-12\", \"status\": \"CLOCKED_OUT\", \"task\": \"Building walls\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=43b1cfaf-ae45-410b-b3fa-9c54a4f8e260&foremanId=8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "43b1cfaf-ae45-410b-b3fa-9c54a4f8e260"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8718f60b-8816-4819-b64e-6017dd0d1ba2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3. Eric + Diane, 20 Oct, ON_SITE",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-10-20\", \"status\": \"ON_SITE\", \"task\": \"Installing water pipes\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=43b1cfaf-ae45-410b-b3fa-9c54a4f8e260&foremanId=8c44cc40-4534-4c7d-b190-0891dd682940",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "43b1cfaf-ae45-410b-b3fa-9c54a4f8e260"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8c44cc40-4534-4c7d-b190-0891dd682940"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4. Alice + Diane, 20 Oct, ABSENT",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-10-20\", \"status\": \"ABSENT\", \"task\": \"Fitting water tanks\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=ee8e66c0-d5a6-45ec-9c49-42a07ca92b6d&foremanId=8c44cc40-4534-4c7d-b190-0891dd682940",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "ee8e66c0-d5a6-45ec-9c49-42a07ca92b6d"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8c44cc40-4534-4c7d-b190-0891dd682940"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "5. Alice + Jean, 26 Oct, CLOCKED_IN",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-10-26\", \"status\": \"CLOCKED_IN\", \"task\": \"Mixing mortar\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=ee8e66c0-d5a6-45ec-9c49-42a07ca92b6d&foremanId=8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "ee8e66c0-d5a6-45ec-9c49-42a07ca92b6d"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8718f60b-8816-4819-b64e-6017dd0d1ba2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "6. Patrick + Olivier, 28 Oct, ON_SITE",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-10-28\", \"status\": \"ON_SITE\", \"task\": \"Welding steel beams\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=0cc30343-1421-4f04-93bf-7ea87c85750c&foremanId=cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "0cc30343-1421-4f04-93bf-7ea87c85750c"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "7. Grace + Olivier, 3 Nov, CLOCKED_IN",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-11-03\", \"status\": \"CLOCKED_IN\", \"task\": \"Cutting metal sheets\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=3828a853-d3ba-475e-83fc-2ec52b42fc6e&foremanId=cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "3828a853-d3ba-475e-83fc-2ec52b42fc6e"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "8. Samuel + Jean, 10 Nov, CLOCKED_IN",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-11-10\", \"status\": \"CLOCKED_IN\", \"task\": \"Plastering walls\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=96610fa4-f9ca-4935-ad87-0e255334209c&foremanId=8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "96610fa4-f9ca-4935-ad87-0e255334209c"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8718f60b-8816-4819-b64e-6017dd0d1ba2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "9. Eric + Olivier, 17 Nov, CLOCKED_IN",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-11-17\", \"status\": \"CLOCKED_IN\", \"task\": \"Welding gates\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=43b1cfaf-ae45-410b-b3fa-9c54a4f8e260&foremanId=cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "43b1cfaf-ae45-410b-b3fa-9c54a4f8e260"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "10. Patrick + Diane, 24 Nov, ABSENT",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-11-24\", \"status\": \"ABSENT\", \"task\": \"Repairing drains\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=0cc30343-1421-4f04-93bf-7ea87c85750c&foremanId=8c44cc40-4534-4c7d-b190-0891dd682940",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "0cc30343-1421-4f04-93bf-7ea87c85750c"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8c44cc40-4534-4c7d-b190-0891dd682940"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getting all attendance",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/all",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "all"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "4 trades",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"Painting\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8083/api/trades/save",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "trades",
+                "save"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "4 projects",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"projectNumber\": 204, \"name\": \"Rubavu Market\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8083/api/projects/save",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "projects",
+                "save"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "5 workers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n  \"firstName\": \"Samuel\", \r\n  \"lastName\": \"Mugisha\", \r\n  \"idNumber\": \"1199380077778888\", \r\n  \"phone\": \"0781000005\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8083/api/workers/save",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "workers",
+                "save"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Getting all trades",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/trades/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "trades",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Getting all projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/projects/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "projects",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Getting all workers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/workers/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "workers",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "3 foremen",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"firstName\": \"Olivier\", \"lastName\": \"Nkurunziza\", \"phone\": \"0788100003\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8083/api/foremen/save?projectId=476f59d0-84a9-433b-97be-4782b7db2877",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "foremen",
+                "save"
+              ],
+              "query": [
+                {
+                  "key": "projectId",
+                  "value": "476f59d0-84a9-433b-97be-4782b7db2877"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getting foremen",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/foremen/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "foremen",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "giving foremen their trades",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/foremen/8718f60b-8816-4819-b64e-6017dd0d1ba2/trades/07cedf38-7ac3-47e1-b1bd-f99bc1af915a",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "foremen",
+                "8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                "trades",
+                "07cedf38-7ac3-47e1-b1bd-f99bc1af915a"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "A - Domain model and CRUD",
+      "item": [
+        {
+          "name": "A1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/trades/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "trades",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A1 - foremen",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/foremen/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "foremen",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A2 (save returns 201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"name\": \"Carpentry\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8083/api/trades/save",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "trades",
+                "save"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A2 - get by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/workers/43b1cfaf-ae45-410b-b3fa-9c54a4f8e260",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "workers",
+                "43b1cfaf-ae45-410b-b3fa-9c54a4f8e260"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A2 - get 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/attendances/00000000-0000-0000-0000-000000000000",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "attendances",
+                "00000000-0000-0000-0000-000000000000"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A2 - update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"projectNumber\": 204, \"name\": \"Rubavu Central Market\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8083/api/projects/update/ef242873-cdf3-4214-9c59-9bbe39db6fbf",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "projects",
+                "update",
+                "ef242873-cdf3-4214-9c59-9bbe39db6fbf"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A2 - update 404",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"firstName\": \"Nobody\", \"lastName\": \"Here\", \"phone\": \"0700000000\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8083/api/foremen/update/00000000-0000-0000-0000-000000000000",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "foremen",
+                "update",
+                "00000000-0000-0000-0000-000000000000"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A2 - 409 duplicate idNumber",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " {\"firstName\": \"Test\", \"lastName\": \"Copy\", \"idNumber\": \"1198870023456789\", \"phone\": \"0781999999\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8083/api/workers/save",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "workers",
+                "save"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A2 - delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/trades/delete/95b583cc-5f44-47f7-9530-f0479b9198e1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "trades",
+                "delete",
+                "95b583cc-5f44-47f7-9530-f0479b9198e1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "A2 - delete protected",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/trades/delete/e3da9a4d-753b-4e6e-bf24-e1826467d6c0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "trades",
+                "delete",
+                "e3da9a4d-753b-4e6e-bf24-e1826467d6c0"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "D - Business rules",
+      "item": [
+        {
+          "name": "D3 (built early): error cases",
+          "item": [
+            {
+              "name": "D3 - 409",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/foremen/8718f60b-8816-4819-b64e-6017dd0d1ba2/trades/07cedf38-7ac3-47e1-b1bd-f99bc1af915a",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "foremen",
+                    "8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                    "trades",
+                    "07cedf38-7ac3-47e1-b1bd-f99bc1af915a"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D3 - 404",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/foremen/8718f60b-8816-4819-b64e-6017dd0d1ba2/trades/00000000-0000-0000-0000-000000000000",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "foremen",
+                    "8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                    "trades",
+                    "00000000-0000-0000-0000-000000000000"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "D1: safe saving",
+          "item": [
+            {
+              "name": "D1 (success: allowed because the foreman’s only attendance that day is ABSENT, and the JSON status is ignored)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-11-24\", \"status\": \"CLOCKED_OUT\", \"task\": \"Laying drain pipes\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=96610fa4-f9ca-4935-ad87-0e255334209c&foremanId=8c44cc40-4534-4c7d-b190-0891dd682940",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "96610fa4-f9ca-4935-ad87-0e255334209c"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8c44cc40-4534-4c7d-b190-0891dd682940"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D1 - 400 (a date in the past)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-10-01\", \"task\": \"Too late\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=96610fa4-f9ca-4935-ad87-0e255334209c&foremanId=8c44cc40-4534-4c7d-b190-0891dd682940",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "96610fa4-f9ca-4935-ad87-0e255334209c"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8c44cc40-4534-4c7d-b190-0891dd682940"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D1 - 409 (Jean already has Samuel CLOCKED_IN on 10 Nov)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-11-10\", \"task\": \"Second booking\" }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/save?workerId=3828a853-d3ba-475e-83fc-2ec52b42fc6e&foremanId=8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "workerId",
+                      "value": "3828a853-d3ba-475e-83fc-2ec52b42fc6e"
+                    },
+                    {
+                      "key": "foremanId",
+                      "value": "8718f60b-8816-4819-b64e-6017dd0d1ba2"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "D4: move a foreman to another project",
+          "item": [
+            {
+              "name": "D4 (move Olivier from 203 to 204)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/foremen/cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2/project?projectNumber=204",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "foremen",
+                    "cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2",
+                    "project"
+                  ],
+                  "query": [
+                    {
+                      "key": "projectNumber",
+                      "value": "204"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D4 - 409 (Jean to 202, Diane’s project)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/foremen/8718f60b-8816-4819-b64e-6017dd0d1ba2/project?projectNumber=202",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "foremen",
+                    "8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                    "project"
+                  ],
+                  "query": [
+                    {
+                      "key": "projectNumber",
+                      "value": "202"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D4 - 404 (project 999 doesn’t exist)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/foremen/8718f60b-8816-4819-b64e-6017dd0d1ba2/project?projectNumber=999",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "foremen",
+                    "8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                    "project"
+                  ],
+                  "query": [
+                    {
+                      "key": "projectNumber",
+                      "value": "999"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D4 - back (Olivier back to 203, so the seed data matches the paper again)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/foremen/cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2/project?projectNumber=203",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "foremen",
+                    "cb59f87f-8ddf-4ac3-b82e-3fb1aafd82c2",
+                    "project"
+                  ],
+                  "query": [
+                    {
+                      "key": "projectNumber",
+                      "value": "203"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "D2 tests (status flow)",
+          "item": [
+            {
+              "name": "D2 (success: CLOCKED_IN → ON_SITE)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/a085ea06-76d9-414c-9892-fc7166003e55/status?status=ON_SITE",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "a085ea06-76d9-414c-9892-fc7166003e55",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "ON_SITE"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D2 - 400 final (CLOCKED_OUT is final: Eric’s 5 Oct attendance)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/76b24c73-dca5-438b-b257-9250d8f104c5/status?status=CLOCKED_IN",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "76b24c73-dca5-438b-b257-9250d8f104c5",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "CLOCKED_IN"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D2 - 400 backwards",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/a085ea06-76d9-414c-9892-fc7166003e55/status?status=CLOCKED_IN",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "a085ea06-76d9-414c-9892-fc7166003e55",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "CLOCKED_IN"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D2 - 404",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/00000000-0000-0000-0000-000000000000/status?status=ON_SITE",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "00000000-0000-0000-0000-000000000000",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "ON_SITE"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "D2 - PUT no longer changes status",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"attendanceDate\": \"2026-11-24\", \"status\": \"ABSENT\", \"task\": \"Laying drain pipes\" }\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/update/a085ea06-76d9-414c-9892-fc7166003e55",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "update",
+                    "a085ea06-76d9-414c-9892-fc7166003e55"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B - Derived queries",
+      "item": [
+        {
+          "name": "B1: workers by last name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/workers/by-lastname?lastName=ntwari",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "workers",
+                "by-lastname"
+              ],
+              "query": [
+                {
+                  "key": "lastName",
+                  "value": "ntwari"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B2: attendances by status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/attendances/by-status?status=CLOCKED_IN",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "attendances",
+                "by-status"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "CLOCKED_IN"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "B3: attendances between two dates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/attendances/between?start=2026-10-01&end=2026-10-31",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "attendances",
+                "between"
+              ],
+              "query": [
+                {
+                  "key": "start",
+                  "value": "2026-10-01"
+                },
+                {
+                  "key": "end",
+                  "value": "2026-10-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "C - JPQL with joins",
+      "item": [
+        {
+          "name": "C4: workers of a foreman",
+          "item": [
+            {
+              "name": "C4 (Jean)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/workers/of-foreman/8718f60b-8816-4819-b64e-6017dd0d1ba2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "workers",
+                    "of-foreman",
+                    "8718f60b-8816-4819-b64e-6017dd0d1ba2"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "C4 - Diane",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/workers/of-foreman/8c44cc40-4534-4c7d-b190-0891dd682940",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "workers",
+                    "of-foreman",
+                    "8c44cc40-4534-4c7d-b190-0891dd682940"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "C4 - 404",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "C1: foremen by trade",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/foremen/by-trade?name=welding",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "foremen",
+                "by-trade"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "welding"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C2: free projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/projects/free",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "projects",
+                "free"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "C3: trades nobody holds",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/trades/unused",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "trades",
+                "unused"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "E - Wage payments",
+      "item": [
+        {
+          "name": "E1: write a wage payment",
+          "item": [
+            {
+              "name": "E1 (the paper’s example body)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"paymentMethod\": \"Mobile Money\", \"note\": \"Daily wage plus overtime\", \"amount\": 8000 }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/wage-payments/save?attendanceId=76b24c73-dca5-438b-b257-9250d8f104c5",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "wage-payments",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "attendanceId",
+                      "value": "76b24c73-dca5-438b-b257-9250d8f104c5"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E1 - second (for the other CLOCKED_OUT attendance)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"paymentMethod\": \"Cash\", \"note\": \"Daily wage\", \"amount\": 7000 }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/wage-payments/save?attendanceId=3051203a-18a0-41c4-9d24-af071f2d929a",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "wage-payments",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "attendanceId",
+                      "value": "3051203a-18a0-41c4-9d24-af071f2d929a"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E1 - 400 (Alice’s 26 Oct attendance is CLOCKED_IN)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"paymentMethod\": \"Cash\", \"note\": \"Daily wage\", \"amount\": 7000 }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/wage-payments/save?attendanceId=2e9c3300-d738-4602-bef4-3758ab51d546",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "wage-payments",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "attendanceId",
+                      "value": "2e9c3300-d738-4602-bef4-3758ab51d546"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E1 - 404",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"paymentMethod\": \"Cash\", \"note\": \"Daily wage\", \"amount\": 7000 }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/wage-payments/save?attendanceId=00000000-0000-0000-0000-000000000000",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "wage-payments",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "attendanceId",
+                      "value": "00000000-0000-0000-0000-000000000000"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "E2: wage payment history of a worker",
+          "item": [
+            {
+              "name": "E2 (Eric, idNumber 1198870023456789)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/wage-payments/worker/1198870023456789",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "wage-payments",
+                    "worker",
+                    "1198870023456789"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E2 - empty (Grace has no CLOCKED_OUT attendance, so no payments)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/wage-payments/worker/1200080055556666",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "wage-payments",
+                    "worker",
+                    "1200080055556666"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "E3: delete and protect",
+          "item": [
+            {
+              "name": "E3 - protect (Eric’s 5 Oct attendance now has a payment)",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/delete/76b24c73-dca5-438b-b257-9250d8f104c5",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "delete",
+                    "76b24c73-dca5-438b-b257-9250d8f104c5"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E3 (create a temporary payment, then delete it)",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{ \"paymentMethod\": \"Cash\", \"note\": \"Temporary test payment\", \"amount\": 1000 }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8083/api/wage-payments/save?attendanceId=3051203a-18a0-41c4-9d24-af071f2d929a",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "wage-payments",
+                    "save"
+                  ],
+                  "query": [
+                    {
+                      "key": "attendanceId",
+                      "value": "3051203a-18a0-41c4-9d24-af071f2d929a"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "E3: delete temporary test payment",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/wage-payments/delete/67002879-6bd9-45e5-8fcf-1bbfb609eb94",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "wage-payments",
+                    "delete",
+                    "67002879-6bd9-45e5-8fcf-1bbfb609eb94"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "F - Reports and bulk updates",
+      "item": [
+        {
+          "name": "F1: attendances per status",
+          "item": [
+            {
+              "name": "F1",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/stats/by-status",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "stats",
+                    "by-status"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "F1 - after F2",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/stats/by-status",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "stats",
+                    "by-status"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "F2: foreman is absent",
+          "item": [
+            {
+              "name": "F2 (Diane, 24 Nov)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/cancel-day?foremanId=8c44cc40-4534-4c7d-b190-0891dd682940&date=2026-11-24",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "cancel-day"
+                  ],
+                  "query": [
+                    {
+                      "key": "foremanId",
+                      "value": "8c44cc40-4534-4c7d-b190-0891dd682940"
+                    },
+                    {
+                      "key": "date",
+                      "value": "2026-11-24"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "F2 - again (the real number)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/cancel-day?foremanId=8c44cc40-4534-4c7d-b190-0891dd682940&date=2026-11-24",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "cancel-day"
+                  ],
+                  "query": [
+                    {
+                      "key": "foremanId",
+                      "value": "8c44cc40-4534-4c7d-b190-0891dd682940"
+                    },
+                    {
+                      "key": "date",
+                      "value": "2026-11-24"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "F2 - CLOCKED_OUT is kept (Jean, 5 Oct: Eric’s CLOCKED_OUT attendance)",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8083/api/attendances/cancel-day?foremanId=8718f60b-8816-4819-b64e-6017dd0d1ba2&date=2026-10-05",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8083",
+                  "path": [
+                    "api",
+                    "attendances",
+                    "cancel-day"
+                  ],
+                  "query": [
+                    {
+                      "key": "foremanId",
+                      "value": "8718f60b-8816-4819-b64e-6017dd0d1ba2"
+                    },
+                    {
+                      "key": "date",
+                      "value": "2026-10-05"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bonus",
+      "item": [
+        {
+          "name": "Bonus - Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/dashboard/summary",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "dashboard",
+                "summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bonus - Page (page 0)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/attendances/page?page=0&size=5&sort=attendanceDate,desc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "attendances",
+                "page"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                },
+                {
+                  "key": "sort",
+                  "value": "attendanceDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bonus - Page (page 2)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/api/attendances/page?page=2&size=5&sort=attendanceDate,desc",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8083",
+              "path": [
+                "api",
+                "attendances",
+                "page"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "2"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                },
+                {
+                  "key": "sort",
+                  "value": "attendanceDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
