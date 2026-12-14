@@ -21,79 +21,79 @@ import kigali.construction.rw.domain.Worker;
 import kigali.construction.rw.service.WorkerService;
 
 @RestController
-@RequestMapping (value="/api/workers")
+@RequestMapping(value = "/api/workers")
 public class WorkerController {
 
     @Autowired
     private WorkerService workServe;
 
     @PostMapping(value = "/save")
-    public ResponseEntity<?> saveWorker(@RequestBody Worker worker){
+    public ResponseEntity<?> saveWorker(@RequestBody Worker worker) {
         String returnedMessage = workServe.saveWorker(worker);
 
-        if(returnedMessage.equals("Worker saved successfully")){
+        if (returnedMessage.equals("Worker saved successfully")) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.CREATED);
-        }else{
+        } else {
             return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         }
     }
 
     @GetMapping(value = "/all")
-    public ResponseEntity<?> getAllWorkers(){
+    public ResponseEntity<?> getAllWorkers() {
         List<Worker> workers = workServe.getAllWorkers();
         return new ResponseEntity<>(workers, HttpStatus.OK);
     }
 
     @GetMapping(value = "/{id}")
-    public ResponseEntity<?> getWorkerById(@PathVariable UUID id){
+    public ResponseEntity<?> getWorkerById(@PathVariable UUID id) {
         Optional<Worker> worker = workServe.getWorkerById(id);
 
-        if(worker.isPresent()){
+        if (worker.isPresent()) {
             return new ResponseEntity<>(worker.get(), HttpStatus.OK);
-        }else{
+        } else {
             return new ResponseEntity<>("The worker with that id does not exist", HttpStatus.NOT_FOUND);
         }
     }
 
     @PutMapping(value = "/update/{id}")
-    public ResponseEntity<?> updateWorker(@PathVariable UUID id, @RequestBody Worker worker){
+    public ResponseEntity<?> updateWorker(@PathVariable UUID id, @RequestBody Worker worker) {
         String returnedMessage = workServe.updateWorker(id, worker);
 
-        if(returnedMessage.equals("Worker updated successfully")){
+        if (returnedMessage.equals("Worker updated successfully")) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
-        }else if(returnedMessage.equals("The worker with that id does not exist")){
+        } else if (returnedMessage.equals("The worker with that id does not exist")) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
-        }else{
+        } else {
             return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         }
     }
 
     @DeleteMapping(value = "/delete/{id}")
-    public ResponseEntity<?> deleteWorker(@PathVariable UUID id){
+    public ResponseEntity<?> deleteWorker(@PathVariable UUID id) {
         String returnedMessage = workServe.deleteWorker(id);
 
-        if(returnedMessage.equals("Worker deleted successfully")){
+        if (returnedMessage.equals("Worker deleted successfully")) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.OK);
-        }else if(returnedMessage.equals("The worker with that id does not exist")){
+        } else if (returnedMessage.equals("The worker with that id does not exist")) {
             return new ResponseEntity<>(returnedMessage, HttpStatus.NOT_FOUND);
-        }else{
+        } else {
             return new ResponseEntity<>(returnedMessage, HttpStatus.CONFLICT);
         }
     }
 
-    @GetMapping(value = "/by-lastname")
-    public ResponseEntity<?> getWorkersByLastName(@RequestParam String lastName){
+    @GetMapping(value = "/by-last-name")
+    public ResponseEntity<?> getWorkersByLastName(@RequestParam String lastName) {
         List<Worker> workers = workServe.getWorkersByLastName(lastName);
         return new ResponseEntity<>(workers, HttpStatus.OK);
     }
 
     @GetMapping(value = "/of-foreman/{foremanId}")
-    public ResponseEntity<?> getWorkersOfForeman(@PathVariable UUID foremanId){
+    public ResponseEntity<?> getWorkersOfForeman(@PathVariable UUID foremanId) {
         Optional<List<Worker>> workers = workServe.getWorkersOfForeman(foremanId);
 
-        if(workers.isPresent()){
+        if (workers.isPresent()) {
             return new ResponseEntity<>(workers.get(), HttpStatus.OK);
-        }else{
+        } else {
             return new ResponseEntity<>("The foreman with that id does not exist", HttpStatus.NOT_FOUND);
         }
     }
